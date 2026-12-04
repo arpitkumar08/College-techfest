@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS 2026 | Annual Tech Fest</title>
+  <style>
+    :root {
+      --bg-primary: #07080f;
+      --bg-secondary: #0e1120;
+      --card-bg: rgba(255, 255, 255, 0.03);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --accent-cyan: #00f0ff;
+      --accent-purple: #8a2be2;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(7, 8, 15, 0.8);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--card-border);
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: var(--accent-cyan);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+      color: #fff;
+      padding: 0.65rem 1.5rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0, 240, 255, 0.25);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-main);
+      padding: 0.65rem 1.5rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid var(--accent-cyan);
+      transition: background 0.3s ease, color 0.3s ease;
+      display: inline-block;
+    }
+
+    .btn-outline:hover {
+      background: rgba(0, 240, 255, 0.1);
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 6rem 5% 4rem;
+      background: radial-gradient(circle at 50% 30%, rgba(138, 43, 226, 0.18), transparent 60%),
+                  radial-gradient(circle at 80% 70%, rgba(0, 240, 255, 0.12), transparent 50%);
+    }
+
+    .badge {
+      background: rgba(0, 240, 255, 0.1);
+      border: 1px solid rgba(0, 240, 255, 0.3);
+      color: var(--accent-cyan);
+      padding: 0.35rem 1rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.8rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1.2rem;
+      max-width: 900px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 650px;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 2rem;
+      width: 100%;
+      max-width: 1000px;
+      margin-top: 4.5rem;
+      padding: 2rem;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      backdrop-filter: blur(10px);
+    }
+
+    .stat-item h3 {
+      font-size: 2rem;
+      color: var(--accent-cyan);
+    }
+
+    .stat-item p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    section {
+      padding: 5.5rem 8%;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .section-header h2 {
+      font-size: 2.4rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 2rem;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent-cyan);
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent-purple);
+      background: rgba(138, 43, 226, 0.15);
+      padding: 0.25rem 0.75rem;
+      border-radius: 4px;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    .card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--accent-cyan);
+      border-top: 1px solid var(--card-border);
+      padding-top: 1rem;
+    }
+
+    .schedule-section {
+      background: var(--bg-secondary);
+    }
+
+    .timeline {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .timeline-item {
+      display: flex;
+      gap: 1.5rem;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      padding: 1.5rem;
+      border-radius: 10px;
+      align-items: center;
+    }
+
+    .time-box {
+      min-width: 130px;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      font-size: 0.95rem;
+    }
+
+    .timeline-content h4 {
+      font-size: 1.15rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .timeline-content p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .register-box {
+      max-width: 650px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      padding: 2.5rem;
+      border-radius: 16px;
+      backdrop-filter: blur(10px);
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.45rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      color: var(--text-main);
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--accent-cyan);
+    }
+
+    .form-group select option {
+      background: var(--bg-secondary);
+      color: var(--text-main);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.5rem 5%;
+      border-top: 1px solid var(--card-border);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      nav ul {
+        display: none;
+      }
+
+      .timeline-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">NEXUS'26</div>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#schedule">Schedule</a></li>
+        <li><a href="#register">Register</a></li>
+      </ul>
+    </nav>
+    <a href="#register" class="btn-primary">Get Pass</a>
+  </header>
+
+  <section id="home" class="hero">
+    <span class="badge">December 18–20, 2026 • Main Auditorium & Tech Block</span>
+    <h1>Innovate Beyond <span>The Horizon</span></h1>
+    <p>Join 3,000+ developers, designers, and hardware builders for 48 hours of hackathons, robotics battles, AI workshops, and keynote sessions.</p>
+    <div class="hero-actions">
+      <a href="#register" class="btn-primary">Register Now</a>
+      <a href="#events" class="btn-outline">Explore Events</a>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat-item">
+        <h3>₹5L+</h3>
+        <p>Prize Pool</p>
+      </div>
+      <div class="stat-item">
+        <h3>25+</h3>
+        <p>Tech Competitions</p>
+      </div>
+      <div class="stat-item">
+        <h3>48 Hrs</h3>
+        <p>Non-Stop Hacking</p>
+      </div>
+      <div class="stat-item">
+        <h3>15+</h3>
+        <p>Industry Speakers</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="events">
+    <div class="section-header">
+      <h2>Flagship Events</h2>
+      <p>Compete across software engineering, robotics, cybersecurity, and product design.</p>
+    </div>
+
+    <div class="events-grid">
+      <div class="card">
+        <span class="card-tag">Hackathon</span>
+        <h3>CodeStorm 36</h3>
+        <p>Build scalable full-stack or AI-powered solutions to real-world problem statements in a 36-hour sprint.</p>
+        <div class="card-meta">
+          <span>Team: 2–4</span>
+          <span>Prize: ₹1,50,000</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-tag">Robotics</span>
+        <h3>RoboWars Arena</h3>
+        <p>Design, wire, and pilot custom combat bots in an enclosed high-impact arena to outlast rival machines.</p>
+        <div class="card-meta">
+          <span>Team: 3–5</span>
+          <span>Prize: ₹1,00,000</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-tag">Cybersecurity</span>
+        <h3>ZeroDay CTF</h3>
+        <p>Capture-the-flag challenge testing reverse engineering, cryptography, web exploitation, and forensics.</p>
+        <div class="card-meta">
+          <span>Team: 1–3</span>
+          <span>Prize: ₹75,000</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-tag">Design</span>
+        <h3>PixelCraft UI/UX</h3>
+        <p>Transform a rough product brief into a complete interactive prototype and design system within 6 hours.</p>
+        <div class="card-meta">
+          <span>Solo / Duo</span>
+          <span>Prize: ₹50,000</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="schedule" class="schedule-section">
+    <div class="section-header">
+      <h2>Event Schedule</h2>
+      <p>Key milestones across the three-day technical festival.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="time-box">Day 1 • 09:30 AM</div>
+        <div class="timeline-content">
+          <h4>Opening Ceremony & Keynote</h4>
+          <p>Inauguration followed by a keynote on Applied Generative AI & Distributed Systems.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="time-box">Day 1 • 12:00 PM</div>
+        <div class="timeline-content">
+          <h4>CodeStorm 36 & ZeroDay CTF Kickoff</h4>
+          <p>Problem statements go live across Lab Complex A & B.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="time-box">Day 2 • 02:00 PM</div>
+        <div class="timeline-content">
+          <h4>RoboWars Quarter-Finals</h4>
+          <p>Knockout rounds at the Central Open-Air Amphitheater.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="time-box">Day 3 • 05:00 PM</div>
+        <div class="timeline-content">
+          <h4>Final Demos & Prize Distribution</h4>
+          <p>Top 10 hackathon teams pitch to the judging panel followed by awards.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="register">
+    <div class="section-header">
+      <h2>Participant Registration</h2>
+      <p>Reserve your spot and select your primary competition track.</p>
+    </div>
+
+    <div class="register-box">
+      <form action="#" method="POST">
+        <div class="form-group">
+          <label for="fullname">Full Name</label>
+          <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email">College / Personal Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="college">Institution / Organization</label>
+          <input type="text" id="college" name="college" placeholder="University or Company Name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="track">Select Event Track</label>
+          <select id="track" name="track" required>
+            <option value="">-- Choose an Event --</option>
+            <option value="codestorm">CodeStorm 36 (Hackathon)</option>
+            <option value="robowars">RoboWars Arena</option>
+            <option value="ctf">ZeroDay CTF</option>
+            <option value="pixelcraft">PixelCraft UI/UX</option>
+            <option value="visitor">General Workshop & Keynote Pass</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%; margin-top: 0.5rem;">Complete Registration</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 NEXUS Tech Fest Committee. Built for builders.</p>
+  </footer>
+
+</body>
+</html>
